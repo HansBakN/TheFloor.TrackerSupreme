@@ -87,7 +87,7 @@ categories/
     category.yaml
 ```
 
-Category directory names inside a set ZIP match the lowercase UUIDs in `set.yaml`. Include each referenced category and all media referenced by its cover or questions. The application rejects unsafe paths, symbolic links, case-insensitive duplicate entries, and unexpected files. ZIP packages are limited to 128 MiB compressed and expanded, with at most 10,000 entries. The per-definition limit is 4 MiB and the per-media-file limit is 24 MiB.
+Category directory names inside a set ZIP match the lowercase UUIDs in `set.yaml`. Include each referenced category and all media referenced by its cover or questions. The application rejects unsafe paths, symbolic links, case-insensitive duplicate entries, and unexpected files. ZIP packages are limited to 512 MiB compressed and expanded, with at most 10,000 entries. The per-definition limit is 4 MiB and the per-media-file limit is 24 MiB.
 
 An import reuses a category only when its definition and referenced media are identical. For an ID conflict, the editor offers **Import independent copies**. The importer assigns new UUIDs to conflicting categories and their questions and remaps the imported set's references. The original definitions and media stay in the library.
 

@@ -8,7 +8,8 @@ public sealed record ImportResult(Guid? SetId, Guid? CategoryId, int ReusedCateg
 
 public sealed class ContentPackages(ContentLibrary library, DataPaths paths)
 {
-    public const int MaxPackageBytes = 128 * 1024 * 1024;
+    public const int MaxPackageMiB = 512;
+    public const int MaxPackageBytes = MaxPackageMiB * 1024 * 1024;
     private const int MaxEntries = 10_000;
     private static readonly JsonSerializerOptions TextJson = new(JsonSerializerDefaults.Web)
     {
@@ -42,7 +43,7 @@ public sealed class ContentPackages(ContentLibrary library, DataPaths paths)
 
     public ImportResult ImportZip(byte[] bytes, bool asSet, bool copyConflicts)
     {
-        if (bytes.Length > MaxPackageBytes) throw new ContentException("The ZIP exceeds 128 MiB.");
+        if (bytes.Length > MaxPackageBytes) throw new ContentException($"The ZIP exceeds {MaxPackageMiB} MiB.");
         try
         {
             using var zip = new ZipArchive(new MemoryStream(bytes, writable: false), ZipArchiveMode.Read);
@@ -225,7 +226,7 @@ public sealed class ContentPackages(ContentLibrary library, DataPaths paths)
         using var output = new MemoryStream();
         using (var zip = new ZipArchive(output, ZipArchiveMode.Create, leaveOpen: true))
             write(new ZipBudget(zip));
-        if (output.Length > MaxPackageBytes) throw new ContentException("The ZIP exceeds 128 MiB.");
+        if (output.Length > MaxPackageBytes) throw new ContentException($"The ZIP exceeds {MaxPackageMiB} MiB.");
         return output.ToArray();
     }
 

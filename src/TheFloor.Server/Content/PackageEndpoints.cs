@@ -29,7 +29,8 @@ public static class PackageEndpoints
         if (request.ContentLength > maximum) throw new ContentException("The upload exceeds the package size limit.");
         var size = context.Features.Get<IHttpMaxRequestBodySizeFeature>();
         if (size is { IsReadOnly: false }) size.MaxRequestBodySize = maximum + 1L;
-        using var output = new MemoryStream();
+        // Sized from the declared length, so a large package is not copied while the buffer grows.
+        using var output = new MemoryStream((int)(request.ContentLength ?? 0));
         var buffer = new byte[64 * 1024];
         try
         {
@@ -44,6 +45,6 @@ public static class PackageEndpoints
         {
             throw new ContentException("The upload exceeds the package size limit.");
         }
-        return output.ToArray();
+        return output.Length == output.Capacity ? output.GetBuffer() : output.ToArray();
     }
 }

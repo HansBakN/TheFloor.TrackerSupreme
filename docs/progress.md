@@ -135,3 +135,11 @@ Autonomous diff review is recorded on PR #60; [documentation/Linux/Windows CI](h
 The user requested video categories alongside image and audio ones; `audio` questions already existed. A new `video` question type accepts MP4 or WebM clips of at most 5 seconds and 8 MiB. The server checks the file signature and reads the duration from the MP4 `mvhd` or WebM `Info` header (clips with an unreadable duration are rejected) on upload, ZIP import, duel snapshot and rehearsal. Clips play muted and looping, with no controls, on the display, host, rehearsal and editor preview; audience media stays hidden until Start like images. Sound belongs in `audio` questions.
 
 Sample data: Demo Video Clips (three generated 2 s WebM clips, in Demo Set B). Verification: 130 xUnit cases (real encoded MP4/WebM durations, demo validation, ZIP round trip, overlong rejection), 29 Vitest cases, strict type checking and all 17 Playwright workflows, including two new ones: editor upload/rejection/preview and a duel that checks privacy before Start, range responses, actual playback and loop wrap-around on the 1920×1080 display (screenshot inspected). Chromium cannot play H.264 MP4, so browser tests use WebM; MP4 is covered by parser tests against an ffmpeg-encoded fixture.
+
+## Larger content packages
+
+On branch `feat/larger-packages`, not yet pushed. Category and set ZIP packages may be up to 512 MiB, raised from 128 MiB, as recorded in the [requirements amendments](requirements-amendments.md). The upload buffer is sized from the declared length, so a large package is not copied while the buffer grows.
+
+YamlDotNet moves from 16.0.0 to 18.1.2. NuGet reports a high-severity advisory (GHSA-r5w3-c3gf-w53h) for the earlier version, and `TreatWarningsAsErrors` turns that into a failed restore on `main` as well.
+
+Verified with a warning-free Release build, 131 xUnit tests, strict type checking, 29 Vitest tests, a production publish, and 17 Playwright tests. Two Mini Floor browser tests timed out while the computer was under heavy load and passed when rerun. The published app also exported a 148.7 MiB set over HTTP and imported it into a clean data directory with every media file identical.

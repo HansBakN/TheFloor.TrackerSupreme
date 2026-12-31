@@ -35,3 +35,7 @@ For N participants, there are N initial picks, N−1 matchups/eliminations and o
 The user also requests that `/display` follow the full tournament between duels: floor/owners, acting player, eligible opponents, category offers, ordered bans/pick, matchup intro/score/results, replacement selection, continue/return decision and champion/standings. Reuse the existing duel display while a duel is active. Audience clients remain read-only and receive an explicit public projection containing no answers, alternatives, host notes, question decks or host commands. Creation/actions/results/correction/restart/deletion, refresh/reconnection and backend restart must update the audience correctly. Presentation selection persists; starting a standalone duel restores standalone display behavior.
 
 Track [#58](https://github.com/HansBakN/TheFloor.TrackerSupreme/issues/58) and [#59](https://github.com/HansBakN/TheFloor.TrackerSupreme/issues/59) using the [extension checklist](mini-floor-extensions.md). No other tournament formats are authorized.
+
+## Larger ZIP packages (§9, December 31, 2026)
+
+The user requests support for larger imports. Category and category-set ZIP packages may now be up to 512 MiB compressed and expanded, raised from 128 MiB, for import and export alike. The limits of 10,000 entries, 24 MiB per media file, 8 MiB per video clip and 4 MiB per definition are unchanged, as are the checks for unsafe, duplicate and malicious archives.

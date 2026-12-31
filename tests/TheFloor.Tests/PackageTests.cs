@@ -211,6 +211,41 @@ public sealed class PackageTests : IDisposable
     }
 
     [Fact]
+    public void SetLargerThanTheFormer128MiBLimitRoundTrips()
+    {
+        var (source, export) = Create("large-source");
+        var (destination, import) = Create("large-destination");
+        var random = new Random(1);
+        var ids = new List<Guid>();
+        for (var i = 0; i < 7; i++)
+        {
+            // Random content does not compress, so both the ZIP and its expanded size pass 128 MiB.
+            var content = new byte[20 * 1024 * 1024];
+            random.NextBytes(content);
+            "GIF89a"u8.CopyTo(content);
+            var category = source.SaveCategory(NewCategory($"Large {i}"), null);
+            var path = source.Upload(category.Definition.Id, "large.gif", "image/gif", content);
+            var question = category.Definition.Questions[0] with { Type = "image", Media = path };
+            ids.Add(source.SaveCategory(category.Definition with { Questions = [question] }, category.Revision).Definition.Id);
+        }
+        var set = source.SaveSet(NewSet(ids[0]) with { CategoryIds = [.. ids] }, null).Definition;
+
+        var package = export.ExportSet(set.Id);
+        Assert.InRange(package.Length, 128 * 1024 * 1024 + 1, ContentPackages.MaxPackageBytes);
+        Assert.Equal(set.Id, import.ImportZip(package, asSet: true, copyConflicts: false).SetId);
+
+        var view = destination.View();
+        Assert.Empty(view.Errors);
+        Assert.Equal(ids.Order(), view.Categories.Select(entry => entry.Definition.Id).Order());
+        foreach (var id in ids)
+        {
+            var media = view.Categories.Single(entry => entry.Definition.Id == id).Definition.Questions[0].Media!;
+            Assert.Equal(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(source.MediaFile(id, media))),
+                System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(destination.MediaFile(id, media))));
+        }
+    }
+
+    [Fact]
     public void ZipRejectsDuplicateSymlinkAndOversizedEntries()
     {
         var (library, import) = Create("destination");
