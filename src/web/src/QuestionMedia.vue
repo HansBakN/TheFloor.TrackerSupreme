@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue'
+import { nextTick, onMounted, ref, watch } from 'vue'
 import type { PublicQuestion } from './contracts'
+import { audioEnabled } from './questionAudio'
 
 const props = withDefaults(defineProps<{
   question: PublicQuestion | null
@@ -11,7 +12,6 @@ const props = withDefaults(defineProps<{
 }>(), { audience: false, playing: true, audioAllowed: true })
 
 const player = ref<HTMLAudioElement>()
-const enabled = ref(false)
 const blocked = ref(false)
 const mediaFailed = ref(false)
 const volume = ref(0.7)
@@ -21,7 +21,7 @@ watch([player, volume], ([element, level]) => {
 
 async function play() {
   await nextTick()
-  if (!player.value || !props.playing || !props.audioAllowed || !props.audience || !enabled.value) return
+  if (!player.value || !props.playing || !props.audioAllowed || !props.audience || !audioEnabled.value) return
   try {
     await player.value.play()
     blocked.value = false
@@ -31,9 +31,11 @@ async function play() {
 }
 
 function enableAudio() {
-  enabled.value = true
+  audioEnabled.value = true
   void play()
 }
+
+onMounted(play)
 
 watch(() => [props.question?.id, props.question?.mediaUrl], () => {
   blocked.value = false
@@ -61,7 +63,7 @@ watch(() => props.playing && props.audioAllowed, (canPlay) => {
       <label v-if="adjustVolume">Rehearsal volume
         <input v-model.number="volume" type="range" min="0" max="1" step="0.05">
       </label>
-      <button v-if="audience && (!enabled || blocked)" type="button" @click="enableAudio">
+      <button v-if="audience && (!audioEnabled || blocked)" type="button" @click="enableAudio">
         {{ blocked ? 'Play question audio' : 'Enable automatic question audio' }}
       </button>
     </template>

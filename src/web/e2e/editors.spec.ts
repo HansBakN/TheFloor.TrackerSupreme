@@ -9,6 +9,7 @@ async function selectSet(page: Page, name: string) {
 }
 
 test('editors manage shared categories, question media, external edits, and active sets', async ({ page, browser }, testInfo) => {
+  test.setTimeout(60_000)
   await page.goto('/sets')
   for (const name of ['Christmas Party', 'Family Birthday']) {
     await page.getByLabel('New set name').fill(name)
@@ -122,7 +123,8 @@ test('editors manage shared categories, question media, external edits, and acti
     await page.getByRole('button', { name: /Correct/ }).click({ delay: 250 })
     await expect(display.getByText('Identify this audio clip.')).toBeVisible()
     await display.getByRole('button', { name: 'Enable automatic question audio' }).click()
-    await expect.poll(() => display.locator('audio').evaluate((element: HTMLAudioElement) => element.currentTime)).toBeGreaterThan(0)
+    // The first sound after the browser opens can wait seconds for the audio device.
+    await expect.poll(() => display.locator('audio').evaluate((element: HTMLAudioElement) => element.currentTime), { timeout: 20_000 }).toBeGreaterThan(0)
   } finally {
     await audience.close()
     await page.getByText('Duel options', { exact: true }).click()

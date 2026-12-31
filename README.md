@@ -38,7 +38,7 @@ To clear the entire category library, open **Categories → Reset all categories
 
 Open **Rehearsal** from the host dashboard to check the active set and preview a question on a separate device. The rehearsal link has its own volume and fullscreen controls. End the rehearsal to clear that preview.
 
-Under **Pair displays and choose audio**, copy the display link or scan the QR code. For another device, use the server’s LAN address as described in the [deployment guide](docs/deployment.md#start-the-server). Match the display code at the top of the audience screen to the **Audio output display** list. Automatic mode plays audio on one connected display. If a specifically selected display disconnects, choose another display or return to automatic mode.
+Under **Pair displays and choose audio**, copy the display link or scan the QR code. For another device, use the server’s LAN address as described in the [deployment guide](docs/deployment.md#start-the-server). Match the display code at the top of the audience screen to the **Audio output display** list. Automatic mode plays audio on one connected display. Click **Enable automatic question audio** once on the audience screen before the first duel; repeat it only after reloading that page. If a specifically selected display disconnects, choose another display or return to automatic mode.
 
 Open **Duel presets** in setup to save or apply clock, pass penalty, starting-player, and question-order settings. Presets are stored in the host browser.
 

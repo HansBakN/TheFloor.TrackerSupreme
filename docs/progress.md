@@ -143,3 +143,9 @@ Category and set ZIP packages may be up to 512 MiB, raised from 128 MiB, as reco
 YamlDotNet moves from 16.0.0 to 18.1.2. NuGet reports a high-severity advisory (GHSA-r5w3-c3gf-w53h) for the earlier version, and `TreatWarningsAsErrors` turns that into a failed restore on `main` as well.
 
 Verified with a warning-free Release build, 131 xUnit tests, strict type checking, 29 Vitest tests, a production publish, and 17 Playwright tests. Two Mini Floor browser tests timed out while the computer was under heavy load and passed when rerun. The published app also exported a 148.7 MiB set over HTTP and imported it into a clean data directory with every media file identical.
+
+## Question audio is enabled once per page
+
+The audience display forgot the **Enable automatic question audio** click whenever the question left the screen, so sound stayed off after every pass and in every new duel. The choice now lasts until the page is reloaded. The button also appears at the top of the waiting, tournament and ready screens, so the host can enable sound before a clock runs. If the browser still blocks a clip, **Play question audio** appears as before.
+
+Verified with a warning-free Release publish, 131 xUnit tests, 31 Vitest tests, strict type checking and all 18 Playwright tests, including a new one that enables sound once and keeps it across a pass and a new duel. The computer was heavily loaded: with two halves of the browser suite running at once, five tests hit their time limits and passed when rerun alone. The editor test also failed on the previous build, because the first clip needed more than 5 seconds to start; it now allows 20.
