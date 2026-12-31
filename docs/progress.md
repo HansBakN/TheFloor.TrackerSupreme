@@ -138,7 +138,7 @@ Sample data: Demo Video Clips (three generated 2 s WebM clips, in Demo Set B). V
 
 ## Larger content packages
 
-On branch `feat/larger-packages`, not yet pushed. Category and set ZIP packages may be up to 512 MiB, raised from 128 MiB, as recorded in the [requirements amendments](requirements-amendments.md). The upload buffer is sized from the declared length, so a large package is not copied while the buffer grows.
+Category and set ZIP packages may be up to 512 MiB, raised from 128 MiB, as recorded in the [requirements amendments](requirements-amendments.md). The upload buffer is sized from the declared length, so a large package is not copied while the buffer grows.
 
 YamlDotNet moves from 16.0.0 to 18.1.2. NuGet reports a high-severity advisory (GHSA-r5w3-c3gf-w53h) for the earlier version, and `TreatWarningsAsErrors` turns that into a failed restore on `main` as well.
 
